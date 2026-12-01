@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Kebun Senja — Game Berkebun</title>
+<style>
+  html, body {
+    margin: 0;
+    padding: 0;
+    background: #2e4a2f;
+    font-family: "Trebuchet MS", Verdana, sans-serif;
+  }
+  .wrap {
+    max-width: 1280px;
+    margin: 0 auto;
+    padding: 12px;
+    box-sizing: border-box;
+  }
+  canvas {
+    display: block;
+    width: 100%;
+    height: auto;
+    border-radius: 12px;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.45);
+    cursor: pointer;
+  }
+  .help {
+    color: #dcedc8;
+    font-size: 14px;
+    line-height: 1.5;
+    margin: 12px 4px 0;
+  }
+  .help b { color: #fff176; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <canvas id="game" width="1280" height="720"></canvas>
+  <p class="help"><b>Kebun Senja</b> — Pilih benih (tombol 1–6), tanam di petak kosong, siram dengan watering can
+  (W), dan panen saat tanaman matang (H). Akhiri hari (N) supaya tanaman tumbuh; hujan menyiram gratis.
+  Tiap tanaman punya musim favorit — tanam di musim yang tepat supaya tumbuh 2x lebih cepat.
+  Target: kumpulkan 300 koin dalam 28 hari!</p>
+</div>
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>
