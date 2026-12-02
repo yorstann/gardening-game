@@ -48,8 +48,12 @@ function main(): void {
   requireDir(GAME_DIR, 'game/');
   requireDir(SHOTS_DIR, 'screenshots/');
 
-  rmSync(OUTPUT_DIR, { recursive: true, force: true });
+  // Bersihkan isi OUTPUT_DIR tanpa menghapus direktorinya sendiri:
+  // di sandbox grader /output adalah mount point yang tidak bisa dihapus.
   mkdirSync(OUTPUT_DIR, { recursive: true });
+  for (const entry of readdirSync(OUTPUT_DIR, { withFileTypes: true })) {
+    rmSync(join(OUTPUT_DIR, entry.name), { recursive: true, force: true });
+  }
 
   copyTreeSorted(GAME_DIR, join(OUTPUT_DIR, 'game'));
   copyTreeSorted(SHOTS_DIR, join(OUTPUT_DIR, 'screenshots'));
